@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.music_store.CustomerProfileController"
+            style="-fx-background-color: #ffffff;">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50;">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <Label text="Мой профиль" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+
+                <VBox spacing="2">
+                    <Label fx:id="userNameLabel" text="Пользователь"
+                           style="-fx-text-fill: white; -fx-font-size: 14;"/>
+                    <Label fx:id="userRoleLabel" text="Клиент"
+                           style="-fx-text-fill: #ecf0f1; -fx-font-size: 12;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button fx:id="ordersHistoryButton" text="История заказов"/>
+                    <Button fx:id="backButton" text="Назад"/>
+                    <Button fx:id="logoutButton" text="Выход"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="20" style="-fx-padding: 30;">
+
+                <VBox spacing="15">
+                    <Label text="Личные данные" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <GridPane hgap="15" vgap="15">
+                        <columnConstraints>
+                            <ColumnConstraints prefWidth="180" />
+                            <ColumnConstraints prefWidth="300" />
+                        </columnConstraints>
+
+                        <Label text="Логин:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <Label fx:id="loginLabel" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Полное имя:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <Label fx:id="fullNameLabel" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Фамилия:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="lastNameField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Имя:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="firstNameField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Отчество:" GridPane.rowIndex="4" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="middleNameField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                        <Label text="Дата рождения:" GridPane.rowIndex="5" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <DatePicker fx:id="birthDatePicker" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                        <Label text="Email:" GridPane.rowIndex="6" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="emailField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                        <Label text="Телефон:" GridPane.rowIndex="7" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="phoneField" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                        <Label text="ИНН:" GridPane.rowIndex="8" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="innField" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+                        <Label text="Номер паспорта:" GridPane.rowIndex="9" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <Label fx:id="passportLabel" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Button fx:id="saveButton" text="Сохранить изменения"
+                            style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 200; -fx-alignment: center;"/>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="15">
+                    <Label text="Статистика заказов" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <GridPane hgap="20" vgap="15">
+                        <columnConstraints>
+                            <ColumnConstraints prefWidth="200" />
+                            <ColumnConstraints prefWidth="200" />
+                        </columnConstraints>
+
+                        <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                            <Label text="Всего заказов:" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                            <Label fx:id="totalOrdersLabel" text="0" style="-fx-font-size: 18; -fx-text-fill: #3498db; -fx-font-weight: bold;"/>
+                        </VBox>
+
+                        <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                            <Label text="Общая сумма:" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                            <Label fx:id="totalSpentLabel" text="0 руб." style="-fx-font-size: 18; -fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+                        </VBox>
+
+                        <VBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                            <Label text="Последний заказ:" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                            <Label fx:id="lastOrderDateLabel" text="Нет заказов" style="-fx-font-size: 14;"/>
+                        </VBox>
+
+                        <VBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                            <Label text="Средний чек:" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                            <Label fx:id="averageOrderLabel" text="0 руб." style="-fx-font-size: 14;"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

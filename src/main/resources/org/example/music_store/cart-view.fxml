@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.music_store.CartController">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50;">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <Label text="Корзина покупок" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+
+                <Label fx:id="userLabel" text="Клиент"
+                       style="-fx-text-fill: #ecf0f1; -fx-font-size: 14;"/>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button fx:id="continueShoppingButton" text="Продолжить покупки"/>
+                    <Button fx:id="checkoutButton" text="Оформить заказ"/>
+                    <Button fx:id="backButton" text="Назад"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15" style="-fx-padding: 20;">
+            <VBox fx:id="emptyCartMessage" alignment="CENTER" spacing="20" visible="false">
+                <Label text="Корзина пуста" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                <Label text="Добавьте товары из каталога"/>
+                <Button fx:id="goToCatalogButton" text="Перейти в каталог"/>
+            </VBox>
+
+            <VBox fx:id="cartItemsContent" spacing="10">
+                <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="cartProductColumn" text="Товар" prefWidth="250"/>
+                        <TableColumn fx:id="cartPriceColumn" text="Цена" prefWidth="100"/>
+                        <TableColumn fx:id="cartQuantityColumn" text="Количество" prefWidth="100"/>
+                        <TableColumn fx:id="cartTotalColumn" text="Сумма" prefWidth="100"/>
+                        <TableColumn fx:id="cartActionsColumn" text="Действия" prefWidth="120"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="15" alignment="CENTER_RIGHT">
+                    <Label fx:id="cartTotalLabel" text="Итого: 0 руб." style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+                    <Button fx:id="confirmCheckoutButton" text="Подтвердить заказ"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

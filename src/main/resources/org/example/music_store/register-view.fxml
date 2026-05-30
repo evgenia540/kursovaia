@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.music_store.RegisterController"
+      style="-fx-background-color: #ffffff;">
+
+    <HBox style="-fx-background-color: #2c3e50; -fx-padding: 15;" alignment="CENTER">
+        <HBox spacing="10" alignment="CENTER">
+            <Label text="♪" style="-fx-text-fill: white; -fx-font-size: 24;"/>
+            <VBox spacing="2">
+                <Label text="Music Store" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+                <Label text="Регистрация" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12;"/>
+            </VBox>
+        </HBox>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+        <VBox spacing="12" alignment="CENTER" style="-fx-padding: 20 40 20 40;">
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="150"/>
+                    <ColumnConstraints prefWidth="250"/>
+                </columnConstraints>
+
+                <Label text="Фамилия*:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="lastNameField" promptText="Иванов" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Имя*:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="firstNameField" promptText="Иван" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Отчество:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="middleNameField" promptText="Иванович" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Полное имя*:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="fullNameField" promptText="Иванов Иван Иванович" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Дата рождения*:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="birthDatePicker" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Email*:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="emailField" promptText="user@example.com" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Телефон*:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <TextField fx:id="phoneField" promptText="+7-XXX-XXX-XX-XX" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <Label text="ИНН (для РФ):" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <TextField fx:id="innField" promptText="12 цифр" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                <Label text="Паспорт*:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                <TextField fx:id="passportField" promptText="10 цифр" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+                <Label text="Логин*:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                <TextField fx:id="loginField" promptText="user123" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+                <Label text="Пароль*:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="passwordField" promptText="Минимум 6 символов" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+
+                <Label text="Подтверждение*:" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="confirmPasswordField" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="* - обязательные поля" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11;"/>
+
+            <HBox spacing="15" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
+                <Button fx:id="registerButton" text="Зарегистрироваться"
+                        prefWidth="150" prefHeight="40"
+                        style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button fx:id="cancelButton" text="Отмена"
+                        prefWidth="100" prefHeight="40"/>
+            </HBox>
+
+            <Label fx:id="statusLabel"
+                   style="-fx-text-fill: red; -fx-wrap-text: true; -fx-font-size: 12;"
+                   maxWidth="400.0"/>
+        </VBox>
+    </ScrollPane>
+</VBox>

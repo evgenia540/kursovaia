@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="mainContainer" alignment="CENTER" spacing="25.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.music_store.LoginController">
+    <padding>
+        <Insets bottom="40.0" left="50.0" right="50.0" top="40.0" />
+    </padding>
+
+    <Label text="🎵 Music Store" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #4a6baf;" />
+
+    <Label text="Вход в систему" textFill="#2c3e50">
+        <font>
+            <Font name="System Bold" size="20.0" />
+        </font>
+    </Label>
+
+    <TextField fx:id="loginField" promptText="Введите логин" style="-fx-background-color: white; -fx-border-color: #d1d9e6; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 10; -fx-font-size: 14;">
+        <VBox.margin>
+            <Insets left="20.0" right="20.0" />
+        </VBox.margin>
+    </TextField>
+
+    <PasswordField fx:id="passwordField" promptText="Введите пароль" style="-fx-background-color: white; -fx-border-color: #d1d9e6; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 10; -fx-font-size: 14;">
+        <VBox.margin>
+            <Insets left="20.0" right="20.0" />
+        </VBox.margin>
+    </PasswordField>
+
+    <Button fx:id="loginButton" mnemonicParsing="false" prefWidth="200.0" style="-fx-background-color: #4a6baf; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 12 30;" text="Войти">
+        <VBox.margin>
+            <Insets top="10.0" />
+        </VBox.margin>
+    </Button>
+
+    <HBox alignment="CENTER" spacing="15.0">
+        <Button fx:id="registerButton" mnemonicParsing="false" style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-size: 14; -fx-background-radius: 5; -fx-padding: 10 25;" text="Регистрация" />
+        <Button fx:id="dbSettingsButton" mnemonicParsing="false" style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-font-size: 12; -fx-background-radius: 5; -fx-padding: 8 15;" text="Настройки БД" />
+    </HBox>
+
+
+    <Label fx:id="statusLabel" style="-fx-font-size: 13; -fx-text-alignment: center;" text="" />
+</VBox>
